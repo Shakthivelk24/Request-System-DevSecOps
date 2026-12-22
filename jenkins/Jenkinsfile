@@ -363,31 +363,33 @@ pipeline {
         // STAGE 17: OWASP ZAP DAST SCAN
         // Perform Dynamic Application Security Testing (DAST) using OWASP ZAP
         // ====================================================
-        stage('🔐 OWASP ZAP DAST Scan') {
-            parallel {
-                stage('Frontend Scan') {
-                    steps {
-                        zapScan(
-                          targetUrl: APP_URL,
-                          reportDir: 'reports/owasp-zap',
-                          reportName: 'frontend-scan',
-                          dockerNetwork: 'bridge'
-                       )
-                    }
-                }
 
-                stage('Backend API Scan') {
-                    steps {
-                        zapScan(
-                           targetUrl: "${APP_URL}/api/health",
-                           reportDir: 'reports/owasp-zap',
-                           reportName: 'backend-api-scan',
-                           dockerNetwork: 'bridge'
-                        )
-                    }
-                }
+stage('🔐 OWASP ZAP DAST Scan') {
+    steps {
+        script {
+            // Frontend DAST Scan
+            stage('Frontend Scan') {
+                zapScan(
+                    targetUrl: APP_URL,
+                    reportDir: 'reports/owasp-zap',
+                    reportName: 'frontend-scan',
+                    dockerNetwork: 'bridge'
+                )
+            }
+
+            // Backend API DAST Scan
+            stage('Backend API Scan') {
+                zapScan(
+                    targetUrl: "${APP_URL}/api/health",
+                    reportDir: 'reports/owasp-zap',
+                    reportName: 'backend-api-scan',
+                    dockerNetwork: 'bridge'
+                )
             }
         }
+    }
+}
+
         // ====================================================
         // STAGE 18: ARCHIVE REPORTS
         // ====================================================
