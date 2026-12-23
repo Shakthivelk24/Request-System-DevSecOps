@@ -16,4 +16,4 @@ AnsiColor
 Prometheus Metrics
 OWASP Dependency-Check
 Role-based Authorization Strategy
-Email Extension 
+Email Extension  
